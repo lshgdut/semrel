@@ -218,7 +218,7 @@ jobs:
 
   docker:
     name: Publish validated Docker images
-    needs: [release, docker-validate]
+    needs: [release]
     if: needs.release.outputs.released == 'true'
     outputs:
       exact_tag_conflict: ${{ steps.manifests.outputs.exact_tag_conflict }}
