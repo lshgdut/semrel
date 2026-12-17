@@ -8,6 +8,7 @@ package commits
 import (
 	"fmt"
 	"strings"
+	"unicode"
 )
 
 // Commit represents a parsed conventional commit.
@@ -76,6 +77,14 @@ func (p *Parser) Parse(message string) (*Commit, error) {
 		}
 	}
 
+	// Gitmoji-prefixed subjects ("🐛 fix(banner): …") leave the emoji in front of
+	// the type, which then never matches a release rule. Strip it so the
+	// conventional type is preserved. An emoji-only prefix keeps its original
+	// value, so commits without a conventional type stay non-conventional.
+	if stripped := strings.TrimSpace(trimLeadingEmoji(commitType)); stripped != "" {
+		commitType = stripped
+	}
+
 	// Check for BREAKING CHANGE in body
 	if !isBreaking && strings.Contains(body, "BREAKING CHANGE:") {
 		isBreaking = true
@@ -89,6 +98,21 @@ func (p *Parser) Parse(message string) (*Commit, error) {
 		IsBreakingChange: isBreaking,
 		Raw:              message,
 	}, nil
+}
+
+// trimLeadingEmoji removes leading emoji runes and the whitespace around them
+// from s. Emoji are matched by Unicode category: symbols (So), nonspacing marks
+// (Mn, e.g. U+FE0F variation selectors), format characters (Cf, e.g. U+200D ZWJ)
+// and modifier symbols (Sk, e.g. skin tones). ASCII punctuation is left alone, so
+// prefixes such as "[skip ci] " keep their current behaviour.
+func trimLeadingEmoji(s string) string {
+	return strings.TrimLeftFunc(s, func(r rune) bool {
+		return unicode.IsSpace(r) ||
+			unicode.Is(unicode.So, r) ||
+			unicode.Is(unicode.Mn, r) ||
+			unicode.Is(unicode.Cf, r) ||
+			unicode.Is(unicode.Sk, r)
+	})
 }
 
 // ParseAll parses multiple raw commit messages, skipping unparseable ones.

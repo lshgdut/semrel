@@ -215,3 +215,108 @@ func TestParseMulti_EmptyMessage(t *testing.T) {
 		t.Error("expected error for empty message")
 	}
 }
+
+func TestParse_GitmojiPrefix(t *testing.T) {
+	p := NewParser()
+	tests := []struct {
+		name         string
+		msg          string
+		wantType     string
+		wantScope    string
+		wantBreaking bool
+	}{
+		{
+			name:     "gitmoji with scope",
+			msg:      "🐛 fix(banner): update bannerPlatformSet",
+			wantType: "fix", wantScope: "banner",
+		},
+		{
+			name:     "gitmoji without scope",
+			msg:      "✨ feat: 套餐包支持默认/激进两套展示配置",
+			wantType: "feat",
+		},
+		{
+			name:     "gitmoji with variation selector and breaking marker",
+			msg:      "♻️ refactor(chart-template)!: values 结构对齐 K8s 原生字段",
+			wantType: "refactor", wantScope: "chart-template",
+			wantBreaking: true,
+		},
+		{
+			name:     "gitmoji without space before type",
+			msg:      "🐛fix: correct off-by-one error",
+			wantType: "fix",
+		},
+		{
+			name:     "multiple leading emoji",
+			msg:      "🐛✨ fix(api): validate empty payload",
+			wantType: "fix", wantScope: "api",
+		},
+		{
+			name:     "emoji-only type keeps original",
+			msg:      "🐛: no conventional type at all",
+			wantType: "🐛",
+		},
+		{
+			name:     "punctuation prefix is not stripped",
+			msg:      "[skip ci] chore: update dependencies",
+			wantType: "[skip ci] chore",
+		},
+		{
+			name:     "plain conventional commit untouched",
+			msg:      "fix(banner): plain conventional commit",
+			wantType: "fix", wantScope: "banner",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			c, err := p.Parse(tt.msg)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if c.Type != tt.wantType {
+				t.Errorf("Type: got %q want %q", c.Type, tt.wantType)
+			}
+			if c.Scope != tt.wantScope {
+				t.Errorf("Scope: got %q want %q", c.Scope, tt.wantScope)
+			}
+			if c.IsBreakingChange != tt.wantBreaking {
+				t.Errorf("IsBreakingChange: got %v want %v", c.IsBreakingChange, tt.wantBreaking)
+			}
+		})
+	}
+}
+
+func TestParse_GitmojiPrefix_KeepsRawAndDescription(t *testing.T) {
+	p := NewParser()
+	msg := "🐛 fix(banner): update bannerPlatformSet to include 'web_mobile'"
+	c, err := p.Parse(msg)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if c.Raw != msg {
+		t.Errorf("Raw not preserved: got %q want %q", c.Raw, msg)
+	}
+	if c.Description != "update bannerPlatformSet to include 'web_mobile'" {
+		t.Errorf("Description: got %q", c.Description)
+	}
+}
+
+func TestParseMulti_GitmojiLines(t *testing.T) {
+	p := NewParser()
+	msg := "🐛 fix(api): validate empty payload\n✨ feat(api): add webhook support"
+	cs, err := p.ParseMulti(msg)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(cs) != 2 {
+		t.Fatalf("expected 2 commits, got %d", len(cs))
+	}
+	// feat outranks fix, so it must come first.
+	if cs[0].Type != "feat" {
+		t.Errorf("first commit should be feat, got %q", cs[0].Type)
+	}
+	if cs[1].Type != "fix" {
+		t.Errorf("second commit should be fix, got %q", cs[1].Type)
+	}
+}
