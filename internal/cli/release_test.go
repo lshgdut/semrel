@@ -16,8 +16,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/SemRels/semrel/internal/colors"
-	"github.com/SemRels/semrel/internal/registry"
+	"github.com/lshgdut/semrel/internal/colors"
+	"github.com/lshgdut/semrel/internal/registry"
 )
 
 var workingDirMu sync.Mutex

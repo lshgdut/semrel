@@ -122,4 +122,4 @@ jobs:
           docker build --platform "linux/${{ matrix.arch }}" --target release -t semrel-release-smoke .
           docker run --rm semrel-release-smoke --help >/dev/null
           docker run --rm --entrypoint /usr/bin/git semrel-release-smoke --version
-          docker run --rm --entrypoint /usr/bin/git semrel-release-smoke ls-remote https://github.com/SemRels/semrel.git HEAD
+          docker run --rm --entrypoint /usr/bin/git semrel-release-smoke ls-remote https://github.com/lshgdut/semrel.git HEAD

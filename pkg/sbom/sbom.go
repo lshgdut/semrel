@@ -12,7 +12,7 @@
 //   - CycloneDX 1.4 (JSON)
 //   - SPDX 2.3 (tag-value text)
 //
-// See: https://github.com/SemRels/semrel/issues/34
+// See: https://github.com/lshgdut/semrel/issues/34
 package sbom
 
 import (

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The semrel Authors
 
 // Package commits provides conventional commit parsing.
-// See: https://github.com/SemRels/semrel/issues/3
+// See: https://github.com/lshgdut/semrel/issues/3
 package commits
 
 import (
@@ -22,7 +22,7 @@ type Commit struct {
 }
 
 // Parser parses conventional commits.
-// Issue: https://github.com/SemRels/semrel/issues/3
+// Issue: https://github.com/lshgdut/semrel/issues/3
 type Parser struct{}
 
 // NewParser creates a new conventional commit parser.
@@ -132,7 +132,7 @@ func (p *Parser) ParseAll(messages []string) []*Commit {
 // It returns one Commit per recognized conventional commit line found in the message.
 // The highest-priority type (breaking > feat > fix/perf/revert > other) is used for
 // the first returned commit so callers that only look at [0] still get the right bump.
-// See: https://github.com/SemRels/semrel/issues/107
+// See: https://github.com/lshgdut/semrel/issues/107
 func (p *Parser) ParseMulti(message string) ([]*Commit, error) {
 	if message == "" {
 		return nil, fmt.Errorf("empty commit message")

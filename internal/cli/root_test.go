@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SemRels/semrel/internal/registry"
-	"github.com/SemRels/semrel/pkg/config"
-	"github.com/SemRels/semrel/pkg/plugininstance"
+	"github.com/lshgdut/semrel/internal/registry"
+	"github.com/lshgdut/semrel/pkg/config"
+	"github.com/lshgdut/semrel/pkg/plugininstance"
 )
 
 func TestNewRootCommand(t *testing.T) {

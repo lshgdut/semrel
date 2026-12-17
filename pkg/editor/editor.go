@@ -16,7 +16,7 @@
 // This allows operators to add a manual summary, fix typos, or redact
 // sensitive information from the auto-generated changelog.
 //
-// See: https://github.com/SemRels/semrel/issues/48
+// See: https://github.com/lshgdut/semrel/issues/48
 package editor
 
 import (

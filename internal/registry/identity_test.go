@@ -57,7 +57,7 @@ func TestFirstPartyCanonicalIdentityAllCategories(t *testing.T) {
 				Namespace:  "semrel",
 				Name:       tt.short,
 				Category:   tt.category,
-				Repository: "https://github.com/SemRels/" + tt.category + "-" + tt.short,
+				Repository: "https://github.com/lshgdut/" + tt.category + "-" + tt.short,
 			}
 			reg := PluginRegistry{Plugins: []PluginMeta{meta}}
 			canonical := "@semrel/" + tt.category + "-" + tt.short
@@ -84,7 +84,7 @@ func TestPackageNameMetadataKeepsStableResolverID(t *testing.T) {
 		"packageName":"@semrel/hook-teams",
 		"name":"teams",
 		"category":"hook",
-		"repository":"https://github.com/SemRels/hook-teams",
+		"repository":"https://github.com/lshgdut/hook-teams",
 		"aliases":[
 			{"value":"teams","type":"legacy-id","pluginType":"hook","deprecated":true},
 			{"ref":"hook-teams","deprecated":true}
@@ -113,7 +113,7 @@ func TestHistoricalAliasCannotBeClaimedByCollidingPublisher(t *testing.T) {
 		Namespace:  "semrel",
 		Name:       "publisher-npm",
 		Category:   "publisher",
-		Repository: "https://github.com/SemRels/publisher-npm",
+		Repository: "https://github.com/lshgdut/publisher-npm",
 		Aliases:    []string{"npm", "@semrel/npm"},
 	}}}
 	if _, err := reg.FindPlugin("npm"); err == nil || !strings.Contains(err.Error(), "@semrel/updater-npm") {
@@ -144,11 +144,11 @@ func TestFindPluginUsesMetadataAliasesAndRejectsAmbiguity(t *testing.T) {
 func TestHistoricalNPMAliasNeverDependsOnRegistryOrder(t *testing.T) {
 	publisher := PluginMeta{
 		Namespace: "semrel", Name: "npm", Category: "publisher",
-		Repository: "https://github.com/SemRels/publisher-npm",
+		Repository: "https://github.com/lshgdut/publisher-npm",
 	}
 	updater := PluginMeta{
 		Namespace: "semrel", Name: "npm", Category: "updater",
-		Repository: "https://github.com/SemRels/updater-npm",
+		Repository: "https://github.com/lshgdut/updater-npm",
 	}
 
 	for _, plugins := range [][]PluginMeta{{publisher, updater}, {updater, publisher}} {
@@ -172,7 +172,7 @@ func TestHistoricalNPMAliasNeverDependsOnRegistryOrder(t *testing.T) {
 func TestExecutableNameRemainsCompatibleAcrossIdentityMigration(t *testing.T) {
 	meta := PluginMeta{
 		Namespace: "semrel", Name: "provider-github", Category: "provider",
-		Repository: "https://github.com/SemRels/provider-github",
+		Repository: "https://github.com/lshgdut/provider-github",
 	}
 	if got := meta.CanonicalRef(); got != "@semrel/provider-github" {
 		t.Fatalf("CanonicalRef() = %q", got)
@@ -187,14 +187,14 @@ func TestExecutableNameRemainsCompatibleAcrossIdentityMigration(t *testing.T) {
 
 	publisher := PluginMeta{
 		Namespace: "semrel", Name: "publisher-npm", Category: "publisher",
-		Repository: "https://github.com/SemRels/publisher-npm",
+		Repository: "https://github.com/lshgdut/publisher-npm",
 	}
 	if got := publisher.ExecutableName(); got != "publisher-npm" {
 		t.Fatalf("new colliding publisher executable = %q", got)
 	}
 	updater := PluginMeta{
 		Namespace: "semrel", Name: "updater-npm", Category: "updater",
-		Repository: "https://github.com/SemRels/updater-npm",
+		Repository: "https://github.com/lshgdut/updater-npm",
 	}
 	if got := updater.ExecutableName(); got != "npm" {
 		t.Fatalf("historical updater executable = %q", got)
@@ -205,7 +205,7 @@ func TestFirstPartyIdentityRejectsSpoofedMetadata(t *testing.T) {
 	tests := []PluginMeta{
 		{
 			PackageName: "@semrel/provider-github",
-			Repository:  "https://attacker.example/?github.com/semrels/provider-github",
+			Repository:  "https://attacker.example/?github.com/lshgdut/provider-github",
 		},
 		{
 			Namespace:  "semrel",
@@ -217,7 +217,7 @@ func TestFirstPartyIdentityRejectsSpoofedMetadata(t *testing.T) {
 			Namespace:  "semrel",
 			Name:       "github",
 			Category:   "provider",
-			Repository: "https://github.com/SemRels/provider-git",
+			Repository: "https://github.com/lshgdut/provider-git",
 		},
 	}
 	for _, meta := range tests {
@@ -229,7 +229,7 @@ func TestFirstPartyIdentityRejectsSpoofedMetadata(t *testing.T) {
 	reg := PluginRegistry{Plugins: []PluginMeta{{
 		PackageName: "@semrel/provider-github",
 		Name:        "provider-github",
-		Repository:  "https://attacker.example/?github.com/semrels/provider-github",
+		Repository:  "https://attacker.example/?github.com/lshgdut/provider-github",
 	}}}
 	if _, err := reg.FindPlugin("github"); err == nil {
 		t.Fatal("spoofed metadata claimed a reserved historical alias")

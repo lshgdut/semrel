@@ -4,7 +4,7 @@
 package releasenotes
 
 import (
-	"github.com/SemRels/semrel/pkg/commits"
+	"github.com/lshgdut/semrel/pkg/commits"
 )
 
 // Build constructs a ReleaseNotes from a list of parsed commits.

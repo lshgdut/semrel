@@ -64,7 +64,7 @@ ARG VCS_REF
 LABEL org.opencontainers.image.title="semrel" \
       org.opencontainers.image.description="Automated semantic releases for Go projects" \
       org.opencontainers.image.url="https://semrel.io" \
-      org.opencontainers.image.source="https://github.com/SemRels/semrel" \
+      org.opencontainers.image.source="https://github.com/lshgdut/semrel" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \
@@ -101,7 +101,7 @@ ARG VCS_REF
 LABEL org.opencontainers.image.title="semrel (alpine)" \
       org.opencontainers.image.description="Automated semantic releases for Go projects" \
       org.opencontainers.image.url="https://semrel.io" \
-      org.opencontainers.image.source="https://github.com/SemRels/semrel" \
+      org.opencontainers.image.source="https://github.com/lshgdut/semrel" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \

@@ -8,7 +8,7 @@
 // dependency graph determines the correct release order so that upstream
 // packages are released before their consumers.
 //
-// See: https://github.com/SemRels/semrel/issues/43
+// See: https://github.com/lshgdut/semrel/issues/43
 
 package monorepo
 

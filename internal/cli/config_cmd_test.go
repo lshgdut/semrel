@@ -18,7 +18,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/SemRels/semrel/pkg/config"
+	"github.com/lshgdut/semrel/pkg/config"
 )
 
 func TestConfigCommand_RegisteredInRoot(t *testing.T) {

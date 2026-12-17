@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SemRels/semrel/pkg/sdk"
-	"github.com/SemRels/semrel/pkg/sdk/sdktest"
+	"github.com/lshgdut/semrel/pkg/sdk"
+	"github.com/lshgdut/semrel/pkg/sdk/sdktest"
 )
 
 type sdkPilotPlugin struct{}

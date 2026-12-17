@@ -7,7 +7,7 @@ package main
 import (
 	"os"
 
-	"github.com/SemRels/semrel/internal/cli"
+	"github.com/lshgdut/semrel/internal/cli"
 )
 
 func main() {

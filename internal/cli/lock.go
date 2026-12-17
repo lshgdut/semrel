@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/SemRels/semrel/internal/registry"
+	"github.com/lshgdut/semrel/internal/registry"
 )
 
 const (

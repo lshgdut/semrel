@@ -21,7 +21,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/SemRels/semrel/pkg/semver"
+	"github.com/lshgdut/semrel/pkg/semver"
 )
 
 const maxDownloadAttempts = 3

@@ -21,7 +21,7 @@
 // Plugin binaries are resolved once and reused across instances of the same
 // plugin type.
 //
-// See: https://github.com/SemRels/semrel/issues/44
+// See: https://github.com/lshgdut/semrel/issues/44
 package plugininstance
 
 import (

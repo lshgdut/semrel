@@ -7,7 +7,7 @@
 //
 // Quick start:
 //
-//	import "github.com/SemRels/semrel/pkg/sdk"
+//	import "github.com/lshgdut/semrel/pkg/sdk"
 //
 //	type MyPlugin struct{}
 //
@@ -24,7 +24,7 @@
 //   - Structured exit codes (0=success, 1=error, 2=skipped)
 //   - Schema validation for required config fields
 //
-// See: https://github.com/SemRels/semrel/issues/51
+// See: https://github.com/lshgdut/semrel/issues/51
 package sdk
 
 import (

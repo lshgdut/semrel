@@ -3,7 +3,7 @@
 
 // Package releasenotes defines the structured ReleaseNotes model used across
 // all changelog renderers and output formats.
-// See: https://github.com/SemRels/semrel/issues/52
+// See: https://github.com/lshgdut/semrel/issues/52
 package releasenotes
 
 import (
@@ -23,7 +23,7 @@ type Entry struct {
 
 // ReleaseNotes is the structured representation of changes in a single release.
 // It is the canonical intermediate form: produce it once, render it many ways.
-// See: https://github.com/SemRels/semrel/issues/52
+// See: https://github.com/lshgdut/semrel/issues/52
 type ReleaseNotes struct {
 	// Version is the release tag (e.g. "v1.2.0").
 	Version string
@@ -114,7 +114,7 @@ func DefaultSectionConfig() SectionConfig {
 // RenderKeepAChangelog renders the release notes using the Keep-a-Changelog 1.0.0 format.
 // Version is rendered as [1.2.0] with an ISO date: ## [1.2.0] - 2026-05-22
 // Section names follow the Keep-a-Changelog spec (configurable via cfg).
-// See: https://github.com/SemRels/semrel/issues/53
+// See: https://github.com/lshgdut/semrel/issues/53
 func (r *ReleaseNotes) RenderKeepAChangelog(cfg SectionConfig) string {
 	date := r.Date
 	if date.IsZero() {

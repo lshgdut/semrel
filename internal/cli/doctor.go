@@ -15,10 +15,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/SemRels/semrel/internal/colors"
-	"github.com/SemRels/semrel/internal/registry"
-	"github.com/SemRels/semrel/pkg/config"
-	gitpkg "github.com/SemRels/semrel/pkg/git"
+	"github.com/lshgdut/semrel/internal/colors"
+	"github.com/lshgdut/semrel/internal/registry"
+	"github.com/lshgdut/semrel/pkg/config"
+	gitpkg "github.com/lshgdut/semrel/pkg/git"
 )
 
 // DoctorCheck represents a single pre-flight check performed by `semrel doctor`.

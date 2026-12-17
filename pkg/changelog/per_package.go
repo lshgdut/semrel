@@ -8,7 +8,7 @@
 // the changelog package with path-based commit filtering and per-package
 // rendering.
 //
-// See: https://github.com/SemRels/semrel/issues/61
+// See: https://github.com/lshgdut/semrel/issues/61
 package changelog
 
 import (
@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/SemRels/semrel/pkg/commits"
+	"github.com/lshgdut/semrel/pkg/commits"
 )
 
 // CommitWithFiles wraps a commits.Commit with the list of files it changed.

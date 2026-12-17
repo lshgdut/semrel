@@ -63,7 +63,7 @@ spec:
           | grep -o '"version":"[^"]*"' | head -1 | cut -d'"' -f4 || echo "latest")
       fi
       echo "Downloading semrel ${VERSION}..."
-      curl -fsSL "https://github.com/SemRels/semrel/releases/download/${VERSION}/semrel_linux_amd64.tar.gz" \
+      curl -fsSL "https://github.com/lshgdut/semrel/releases/download/${VERSION}/semrel_linux_amd64.tar.gz" \
         | tar -xz -C /usr/local/bin semrel
       semrel --version
   script:

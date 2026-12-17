@@ -349,7 +349,7 @@ func (f *registryFixture) metadata() []byte {
 			"author":      "semrel Authors",
 			"license":     "Apache-2.0",
 			"category":    plugin.category,
-			"repository":  "https://github.com/SemRels/" + plugin.artifact,
+			"repository":  "https://github.com/lshgdut/" + plugin.artifact,
 			"versions": []map[string]any{{
 				"version":     plugin.version,
 				"releaseDate": plugin.released,

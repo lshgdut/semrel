@@ -6,7 +6,7 @@ package builtins_test
 import (
 	"testing"
 
-	"github.com/SemRels/semrel/pkg/builtins"
+	"github.com/lshgdut/semrel/pkg/builtins"
 )
 
 func TestDefaultRegistryReturnsNonNilRegistry(t *testing.T) {

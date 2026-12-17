@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SemRels/semrel/pkg/commits"
+	"github.com/lshgdut/semrel/pkg/commits"
 )
 
 func TestGenerate(t *testing.T) {

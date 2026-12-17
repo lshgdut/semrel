@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The semrel Authors
 
 // Package plugin provides the plugin interface and loader.
-// See: https://github.com/SemRels/semrel/issues/8
+// See: https://github.com/lshgdut/semrel/issues/8
 package plugin
 
 import (
@@ -11,12 +11,12 @@ import (
 	"fmt"
 	"runtime"
 
-	"github.com/SemRels/semrel/internal/registry"
+	"github.com/lshgdut/semrel/internal/registry"
 )
 
 // Plugin is the interface for semrel plugins.
 // Plugins are loaded as gRPC services.
-// Issue: https://github.com/SemRels/semrel/issues/8
+// Issue: https://github.com/lshgdut/semrel/issues/8
 type Plugin interface {
 	Name() string
 	Version() string

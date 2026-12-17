@@ -8,7 +8,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/SemRels/semrel/pkg/plugin"
+	"github.com/lshgdut/semrel/pkg/plugin"
 )
 
 // testPlugin is a minimal Plugin implementation for testing.

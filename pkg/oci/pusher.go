@@ -17,7 +17,7 @@
 //   - Attach a file as an OCI referrer (e.g. SBOM, signature) to an existing artifact
 //   - Construct OCI reference strings
 //
-// See: https://github.com/SemRels/semrel/issues/33
+// See: https://github.com/lshgdut/semrel/issues/33
 package oci
 
 import (

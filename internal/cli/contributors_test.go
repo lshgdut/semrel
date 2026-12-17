@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	gitpkg "github.com/SemRels/semrel/pkg/git"
+	gitpkg "github.com/lshgdut/semrel/pkg/git"
 )
 
 func TestBuildContributorMetadata(t *testing.T) {

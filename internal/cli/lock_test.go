@@ -16,8 +16,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SemRels/semrel/internal/registry"
-	"github.com/SemRels/semrel/pkg/config"
+	"github.com/lshgdut/semrel/internal/registry"
+	"github.com/lshgdut/semrel/pkg/config"
 )
 
 func TestReadLockFile_NotExist(t *testing.T) {

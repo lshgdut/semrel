@@ -678,7 +678,7 @@ jobs:
           stage_root="${RUNNER_TEMP}/release-assets"
           rm -rf "${stage_root}"
           mkdir -p "${stage_root}"
-          ldflags="-s -w -X github.com/SemRels/semrel/internal/version.Version=${VERSION}"
+          ldflags="-s -w -X github.com/lshgdut/semrel/internal/version.Version=${VERSION}"
 
           for goos in linux darwin windows; do
             for goarch in amd64 arm64; do

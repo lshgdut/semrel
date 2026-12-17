@@ -21,9 +21,9 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/SemRels/semrel/internal/registry"
-	buildversion "github.com/SemRels/semrel/internal/version"
-	"github.com/SemRels/semrel/pkg/semver"
+	"github.com/lshgdut/semrel/internal/registry"
+	buildversion "github.com/lshgdut/semrel/internal/version"
+	"github.com/lshgdut/semrel/pkg/semver"
 )
 
 const (
@@ -284,7 +284,7 @@ func showUpdateNotices(w io.Writer, dir, current string, now time.Time) error {
 			return fmt.Errorf("parsing release cache: %w", err)
 		}
 		if newerStable(current, release.TagName) {
-			fmt.Fprintf(w, "Update available: semrel %s → %s. https://github.com/SemRels/semrel/releases/latest (check: `semrel update --check`)\n", current, release.TagName)
+			fmt.Fprintf(w, "Update available: semrel %s → %s. https://github.com/lshgdut/semrel/releases/latest (check: `semrel update --check`)\n", current, release.TagName)
 		}
 	}
 	registryPath := filepath.Join(dir, "registry-cache", "plugins.json")

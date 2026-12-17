@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SemRels/semrel/internal/registry"
-	buildversion "github.com/SemRels/semrel/internal/version"
+	"github.com/lshgdut/semrel/internal/registry"
+	buildversion "github.com/lshgdut/semrel/internal/version"
 )
 
 func TestNewerStable(t *testing.T) {

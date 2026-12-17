@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The semrel Authors
 
 // Package releasenotes — RSS and Atom feed renderers.
-// See: https://github.com/SemRels/semrel/issues/62
+// See: https://github.com/lshgdut/semrel/issues/62
 package releasenotes
 
 import (
@@ -73,7 +73,7 @@ type guid struct {
 // Each ReleaseNotes becomes a feed item whose description is the Keep-a-Changelog
 // formatted entry. releases should be ordered newest-first.
 //
-// See: https://github.com/SemRels/semrel/issues/62
+// See: https://github.com/lshgdut/semrel/issues/62
 func RenderRSS(releases []ReleaseNotes, cfg FeedConfig) (string, error) {
 	items := make([]rssItem, 0, len(releases))
 	for _, r := range releases {
@@ -152,7 +152,7 @@ type atomContent struct {
 // RenderAtom generates an Atom 1.0 feed for a slice of release notes.
 // releases should be ordered newest-first.
 //
-// See: https://github.com/SemRels/semrel/issues/62
+// See: https://github.com/lshgdut/semrel/issues/62
 func RenderAtom(releases []ReleaseNotes, cfg FeedConfig) (string, error) {
 	entries := make([]atomEntry, 0, len(releases))
 	updated := time.Now().UTC()

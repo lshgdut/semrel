@@ -15,7 +15,7 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/SemRels/semrel/internal/colors"
+	"github.com/lshgdut/semrel/internal/colors"
 )
 
 var styledOutput bool

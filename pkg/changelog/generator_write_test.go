@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SemRels/semrel/pkg/commits"
+	"github.com/lshgdut/semrel/pkg/commits"
 )
 
 func TestWriteFile(t *testing.T) {

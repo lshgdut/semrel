@@ -4,9 +4,9 @@
 // Additional changelog renderers: NuGet, PyPI/CHANGES.rst, Maven/Gradle.
 //
 // See:
-//   - https://github.com/SemRels/semrel/issues/56 (NuGet .csproj releaseNotes)
-//   - https://github.com/SemRels/semrel/issues/57 (PyPI CHANGES.rst / CHANGES.md)
-//   - https://github.com/SemRels/semrel/issues/58 (Maven POM description embed)
+//   - https://github.com/lshgdut/semrel/issues/56 (NuGet .csproj releaseNotes)
+//   - https://github.com/lshgdut/semrel/issues/57 (PyPI CHANGES.rst / CHANGES.md)
+//   - https://github.com/lshgdut/semrel/issues/58 (Maven POM description embed)
 package releasenotes
 
 import (
@@ -34,7 +34,7 @@ import (
 //	Bug Fixes:
 //	  - prevent nil dereference on empty input
 //
-// See: https://github.com/SemRels/semrel/issues/56
+// See: https://github.com/lshgdut/semrel/issues/56
 func (r *ReleaseNotes) RenderNuGetReleaseNotes(version string) string {
 	var sb strings.Builder
 
@@ -106,7 +106,7 @@ func (r *ReleaseNotes) RenderNuGetReleaseNotes(version string) string {
 //
 //	- prevent nil dereference on empty input
 //
-// See: https://github.com/SemRels/semrel/issues/57
+// See: https://github.com/lshgdut/semrel/issues/57
 func (r *ReleaseNotes) RenderPyPIChangelog(version, date string) string {
 	var sb strings.Builder
 
@@ -178,7 +178,7 @@ func (r *ReleaseNotes) RenderPyPIChangelog(version, date string) string {
 //
 //	- prevent nil dereference on empty input
 //
-// See: https://github.com/SemRels/semrel/issues/58
+// See: https://github.com/lshgdut/semrel/issues/58
 func (r *ReleaseNotes) RenderMavenChangelog(version string) string {
 	var sb strings.Builder
 

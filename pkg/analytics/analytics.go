@@ -12,7 +12,7 @@
 //	grep '"bump":"major"' .semrel-analytics.jsonl | wc -l
 //	jq 'select(.released)' .semrel-analytics.jsonl | jq '.version'
 //
-// See: https://github.com/SemRels/semrel/issues/50
+// See: https://github.com/lshgdut/semrel/issues/50
 package analytics
 
 import (

@@ -10,7 +10,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/SemRels/semrel
+        - github.com/lshgdut/semrel
 
 linters:
   enable:

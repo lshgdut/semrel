@@ -6,7 +6,7 @@
 // the full pipeline: commits → version calculation → tag creation.
 //
 // Tests are skipped if git is not available on the PATH.
-// See: https://github.com/SemRels/semrel/issues/21
+// See: https://github.com/lshgdut/semrel/issues/21
 package integration
 
 import (
@@ -17,9 +17,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SemRels/semrel/pkg/commits"
-	gitpkg "github.com/SemRels/semrel/pkg/git"
-	"github.com/SemRels/semrel/pkg/semver"
+	"github.com/lshgdut/semrel/pkg/commits"
+	gitpkg "github.com/lshgdut/semrel/pkg/git"
+	"github.com/lshgdut/semrel/pkg/semver"
 )
 
 // requireGit skips the test if git is not available on the PATH.

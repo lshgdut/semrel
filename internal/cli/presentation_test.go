@@ -17,8 +17,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/SemRels/semrel/internal/colors"
-	"github.com/SemRels/semrel/pkg/plugininstance"
+	"github.com/lshgdut/semrel/internal/colors"
+	"github.com/lshgdut/semrel/pkg/plugininstance"
 )
 
 func TestPrintStatusStyledAndLegacy(t *testing.T) {

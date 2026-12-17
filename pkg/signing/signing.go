@@ -17,7 +17,7 @@
 //   - Verify cosign signatures
 //   - Generate SLSA Level 1 build provenance (JSON)
 //
-// See: https://github.com/SemRels/semrel/issues/35
+// See: https://github.com/lshgdut/semrel/issues/35
 package signing
 
 import (

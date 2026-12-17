@@ -22,8 +22,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	buildversion "github.com/SemRels/semrel/internal/version"
-	"github.com/SemRels/semrel/pkg/semver"
+	buildversion "github.com/lshgdut/semrel/internal/version"
+	"github.com/lshgdut/semrel/pkg/semver"
 )
 
 const (
@@ -43,7 +43,7 @@ func newUpdateCommand() *cobra.Command {
 		Short: "Update semrel to the latest release",
 		Long: `Check for a newer semrel release and install it.
 
-Downloads the latest binary from https://github.com/SemRels/semrel/releases
+Downloads the latest binary from https://github.com/lshgdut/semrel/releases
 and replaces the current executable in-place. A backup is kept as semrel.old
 alongside the binary and is removed on the next successful run.
 
@@ -182,7 +182,7 @@ func archiveBaseName(tag string) string {
 }
 
 func buildUpdateArchiveURL(tag string) string {
-	return fmt.Sprintf("https://github.com/SemRels/semrel/releases/download/%s/%s",
+	return fmt.Sprintf("https://github.com/lshgdut/semrel/releases/download/%s/%s",
 		tag, archiveBaseName(tag))
 }
 

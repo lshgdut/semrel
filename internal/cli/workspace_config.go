@@ -6,7 +6,7 @@ package cli
 import (
 	"context"
 
-	"github.com/SemRels/semrel/pkg/config"
+	"github.com/lshgdut/semrel/pkg/config"
 )
 
 // inheritedConfig tells runRelease to build a workspace package's effective

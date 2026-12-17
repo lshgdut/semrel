@@ -13,11 +13,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/SemRels/semrel/pkg/changelog"
-	"github.com/SemRels/semrel/pkg/commits"
-	"github.com/SemRels/semrel/pkg/config"
-	gitpkg "github.com/SemRels/semrel/pkg/git"
-	"github.com/SemRels/semrel/pkg/semver"
+	"github.com/lshgdut/semrel/pkg/changelog"
+	"github.com/lshgdut/semrel/pkg/commits"
+	"github.com/lshgdut/semrel/pkg/config"
+	gitpkg "github.com/lshgdut/semrel/pkg/git"
+	"github.com/lshgdut/semrel/pkg/semver"
 )
 
 // ChangelogSummary is the structured output of `semrel changelog`.

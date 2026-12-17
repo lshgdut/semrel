@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/SemRels/semrel/pkg/signing"
+	"github.com/lshgdut/semrel/pkg/signing"
 )
 
 // fakeExec returns a function that records the last command invoked and
@@ -82,7 +82,7 @@ func TestGenerateProvenance_Basic(t *testing.T) {
 	art := filepath.Join(dir, "app-v1.tar.gz")
 	os.WriteFile(art, []byte("fake release content"), 0o644)
 
-	p, err := signing.GenerateProvenance([]string{art}, "https://example.com/builder", "https://github.com/SemRels/semrel/.github/workflows/release.yml")
+	p, err := signing.GenerateProvenance([]string{art}, "https://example.com/builder", "https://github.com/lshgdut/semrel/.github/workflows/release.yml")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}

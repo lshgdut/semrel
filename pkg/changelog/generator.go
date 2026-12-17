@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The semrel Authors
 
 // Package changelog provides changelog generation.
-// See: https://github.com/SemRels/semrel/issues/11
+// See: https://github.com/lshgdut/semrel/issues/11
 package changelog
 
 import (
@@ -10,8 +10,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/SemRels/semrel/pkg/commits"
-	"github.com/SemRels/semrel/pkg/releasenotes"
+	"github.com/lshgdut/semrel/pkg/commits"
+	"github.com/lshgdut/semrel/pkg/releasenotes"
 )
 
 // Generator generates changelog from commits.
@@ -24,7 +24,7 @@ func NewGenerator() *Generator {
 
 // Generate generates a Markdown changelog entry for the given version and commits.
 // Commits are grouped by type: Breaking Changes, Features, Bug Fixes, then Others.
-// Issue: https://github.com/SemRels/semrel/issues/11
+// Issue: https://github.com/lshgdut/semrel/issues/11
 func (g *Generator) Generate(version string, cs []*commits.Commit) string {
 	rn := releasenotes.Build(version, cs)
 	return rn.RenderMarkdown()

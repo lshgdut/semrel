@@ -18,8 +18,8 @@ import (
 	"github.com/spf13/cobra"
 	"gopkg.in/yaml.v3"
 
-	"github.com/SemRels/semrel/pkg/config"
-	gitpkg "github.com/SemRels/semrel/pkg/git"
+	"github.com/lshgdut/semrel/pkg/config"
+	gitpkg "github.com/lshgdut/semrel/pkg/git"
 )
 
 var (

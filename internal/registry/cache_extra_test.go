@@ -125,13 +125,13 @@ func TestMetadataLookupHelpers(t *testing.T) {
 	}, {
 		Name:       "github-actions",
 		Category:   "condition",
-		Repository: "https://github.com/SemRels/condition-github-actions",
+		Repository: "https://github.com/lshgdut/condition-github-actions",
 		Versions:   []PluginVersion{{Version: "0.1.0", DownloadURL: "https://example.com/ga", Checksums: map[string]string{"linux_amd64": "ga"}}},
 	}, {
 		Name:       "github",
 		Namespace:  "@semrel",
 		Category:   "provider",
-		Repository: "https://github.com/SemRels/provider-github",
+		Repository: "https://github.com/lshgdut/provider-github",
 		Versions:   []PluginVersion{{Version: "1.0.0", DownloadURL: "https://example.com/gh", Checksums: map[string]string{"linux_amd64": "gh"}}},
 	}}}
 

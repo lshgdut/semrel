@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The semrel Authors
 
 // Package lock provides a file-based release lock to prevent concurrent releases.
-// See: https://github.com/SemRels/semrel/issues/46
+// See: https://github.com/lshgdut/semrel/issues/46
 package lock
 
 import (

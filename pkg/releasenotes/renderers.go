@@ -46,7 +46,7 @@ func artifacthubKind(commitType string, isBreaking bool) string {
 //   - kind: fixed
 //     description: Null pointer in init container
 //
-// See: https://github.com/SemRels/semrel/issues/54
+// See: https://github.com/lshgdut/semrel/issues/54
 func (r *ReleaseNotes) RenderArtifactHub() string {
 	var sb strings.Builder
 
@@ -142,7 +142,7 @@ var ociCommitType = map[string]string{
 //	org.opencontainers.image.description=<changelog summary>
 //
 // See: https://github.com/opencontainers/image-spec/blob/main/annotations.md
-// See: https://github.com/SemRels/semrel/issues/55
+// See: https://github.com/lshgdut/semrel/issues/55
 func (r *ReleaseNotes) RenderOCI(revision string) string {
 	var sb strings.Builder
 
@@ -242,7 +242,7 @@ func (r *ReleaseNotes) RenderOCI(revision string) string {
 }
 
 // TemplateData holds structured release data for custom changelog templates.
-// See: https://github.com/SemRels/semrel/issues/60
+// See: https://github.com/lshgdut/semrel/issues/60
 type TemplateData struct {
 	Version  string
 	Date     string // ISO 8601 date (2006-01-02)
@@ -275,7 +275,7 @@ type TemplateEntry struct {
 //	{{range .Features}}- feat({{.Scope}}): {{.Description}}
 //	{{end}}
 //
-// See: https://github.com/SemRels/semrel/issues/60
+// See: https://github.com/lshgdut/semrel/issues/60
 func (r *ReleaseNotes) RenderTemplate(tmplSrc string) (string, error) {
 	date := r.Date
 	if date.IsZero() {

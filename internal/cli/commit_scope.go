@@ -7,7 +7,7 @@ import (
 	"context"
 	"path/filepath"
 
-	gitpkg "github.com/SemRels/semrel/pkg/git"
+	gitpkg "github.com/lshgdut/semrel/pkg/git"
 )
 
 type commitPathsKey struct{}

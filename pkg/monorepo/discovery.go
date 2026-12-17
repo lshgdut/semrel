@@ -17,9 +17,9 @@
 //   - Explicit package list in config
 //
 // See:
-//   - https://github.com/SemRels/semrel/issues/40 (discovery)
-//   - https://github.com/SemRels/semrel/issues/41 (independent versioning)
-//   - https://github.com/SemRels/semrel/issues/42 (lockstep versioning)
+//   - https://github.com/lshgdut/semrel/issues/40 (discovery)
+//   - https://github.com/lshgdut/semrel/issues/41 (independent versioning)
+//   - https://github.com/lshgdut/semrel/issues/42 (lockstep versioning)
 package monorepo
 
 import (

@@ -3,7 +3,7 @@
 
 // Package colors provides terminal colour helpers that degrade gracefully
 // when stdout is not a TTY (CI environments, pipes, --no-color flag).
-// See: https://github.com/SemRels/semrel/issues/22
+// See: https://github.com/lshgdut/semrel/issues/22
 package colors
 
 import (

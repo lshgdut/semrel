@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/SemRels/semrel/pkg/commits"
+	"github.com/lshgdut/semrel/pkg/commits"
 )
 
 func TestBuild(t *testing.T) {

@@ -17,9 +17,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/SemRels/semrel/pkg/config"
-	"github.com/SemRels/semrel/pkg/monorepo"
-	"github.com/SemRels/semrel/pkg/semver"
+	"github.com/lshgdut/semrel/pkg/config"
+	"github.com/lshgdut/semrel/pkg/monorepo"
+	"github.com/lshgdut/semrel/pkg/semver"
 )
 
 func newWorkspaceCommand(configFile *string, outputFormat *string) *cobra.Command {

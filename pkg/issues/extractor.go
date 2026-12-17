@@ -12,7 +12,7 @@
 //   - GitHub: #123 or GH-123
 //   - Generic: closes #123, fixes #123, resolves #123
 //
-// See: https://github.com/SemRels/semrel/issues/49
+// See: https://github.com/lshgdut/semrel/issues/49
 package issues
 
 import (

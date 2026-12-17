@@ -21,21 +21,21 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/SemRels/semrel/internal/colors"
-	"github.com/SemRels/semrel/internal/registry"
-	"github.com/SemRels/semrel/pkg/analytics"
-	"github.com/SemRels/semrel/pkg/changelog"
-	"github.com/SemRels/semrel/pkg/cioutput"
-	"github.com/SemRels/semrel/pkg/commits"
-	"github.com/SemRels/semrel/pkg/config"
-	"github.com/SemRels/semrel/pkg/editor"
-	"github.com/SemRels/semrel/pkg/envfile"
-	gitpkg "github.com/SemRels/semrel/pkg/git"
-	"github.com/SemRels/semrel/pkg/lock"
-	"github.com/SemRels/semrel/pkg/plugin"
-	"github.com/SemRels/semrel/pkg/plugininstance"
-	"github.com/SemRels/semrel/pkg/sdk"
-	"github.com/SemRels/semrel/pkg/semver"
+	"github.com/lshgdut/semrel/internal/colors"
+	"github.com/lshgdut/semrel/internal/registry"
+	"github.com/lshgdut/semrel/pkg/analytics"
+	"github.com/lshgdut/semrel/pkg/changelog"
+	"github.com/lshgdut/semrel/pkg/cioutput"
+	"github.com/lshgdut/semrel/pkg/commits"
+	"github.com/lshgdut/semrel/pkg/config"
+	"github.com/lshgdut/semrel/pkg/editor"
+	"github.com/lshgdut/semrel/pkg/envfile"
+	gitpkg "github.com/lshgdut/semrel/pkg/git"
+	"github.com/lshgdut/semrel/pkg/lock"
+	"github.com/lshgdut/semrel/pkg/plugin"
+	"github.com/lshgdut/semrel/pkg/plugininstance"
+	"github.com/lshgdut/semrel/pkg/sdk"
+	"github.com/lshgdut/semrel/pkg/semver"
 )
 
 // ErrNothingToRelease is returned by runRelease when there are no commits
@@ -59,7 +59,7 @@ type DryRunPluginReport struct {
 }
 
 // ReleaseSummary holds the structured output of a release run.
-// See: https://github.com/SemRels/semrel/issues/20
+// See: https://github.com/lshgdut/semrel/issues/20
 type ReleaseSummary struct {
 	Released       bool     `json:"released"`
 	DryRun         bool     `json:"dry_run"`
@@ -211,7 +211,7 @@ configurable release plugins (git tags, GitHub/GitLab Releases, npm, Docker, Hel
 
 Configuration: auto-detected from .semrel.yaml, .semrel.yml, .semrel.toml, .semrel.json (override with --config)
 Env file:      .env          (override with --env-file, set to "" to disable)
-Documentation: https://github.com/SemRels/semrel
+Documentation: https://github.com/lshgdut/semrel
 
 Quick start:
   semrel config init        — create .semrel.yaml interactively
@@ -452,7 +452,7 @@ func runRelease(ctx context.Context, dryRun bool, configFile string, forcePatch 
 	}
 
 	// Acquire release lock to prevent concurrent releases (skip in dry-run)
-	// See: https://github.com/SemRels/semrel/issues/46
+	// See: https://github.com/lshgdut/semrel/issues/46
 	if !dryRun {
 		rl := lock.New(repo.Path)
 		if err := rl.Acquire(""); err != nil {
@@ -785,7 +785,7 @@ func runRelease(ctx context.Context, dryRun bool, configFile string, forcePatch 
 	}
 
 	// 8b. Optionally open the changelog in an editor for manual review
-	// See: https://github.com/SemRels/semrel/issues/48
+	// See: https://github.com/lshgdut/semrel/issues/48
 	if editNotes {
 		ed := editor.New()
 		edited, err := ed.Edit(changelogEntry)
@@ -796,7 +796,7 @@ func runRelease(ctx context.Context, dryRun bool, configFile string, forcePatch 
 	}
 
 	// 8b. Interactive confirmation prompt before tagging.
-	// See: https://github.com/SemRels/semrel/issues/193
+	// See: https://github.com/lshgdut/semrel/issues/193
 	if interactive {
 		if !isTerminal() {
 			return fmt.Errorf("--interactive requires a TTY; stdin is not a terminal (CI detected)")
@@ -1686,7 +1686,7 @@ type CommitlintResult struct {
 }
 
 // CommitlintSummary is the structured output for the commitlint command.
-// See: https://github.com/SemRels/semrel/issues/47
+// See: https://github.com/lshgdut/semrel/issues/47
 type CommitlintSummary struct {
 	Valid   bool               `json:"valid"`
 	Total   int                `json:"total"`
