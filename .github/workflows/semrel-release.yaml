@@ -385,7 +385,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
-          images: ghcr.io/semrels/semrel
+          images: ghcr.io/lshgdut/semrel
           flavor: latest=false
           tags: |
             type=raw,value=${{ steps.version.outputs.image_version }}
@@ -394,7 +394,7 @@ jobs:
         id: meta-alpine
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
-          images: ghcr.io/semrels/semrel
+          images: ghcr.io/lshgdut/semrel
           flavor: latest=false
           tags: |
             type=raw,value=${{ steps.version.outputs.image_version }}-alpine
@@ -403,7 +403,7 @@ jobs:
         id: meta-action
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
-          images: ghcr.io/semrels/semrel
+          images: ghcr.io/lshgdut/semrel
           flavor: latest=false
           tags: |
             type=raw,value=${{ steps.version.outputs.image_version }}-action
@@ -413,7 +413,7 @@ jobs:
         shell: bash
         env:
           ARCHIVE_DIR: ${{ runner.temp }}/docker-images
-          IMAGE: ghcr.io/semrels/semrel
+          IMAGE: ghcr.io/lshgdut/semrel
         run: |
           set -euo pipefail
           cd "${ARCHIVE_DIR}"
@@ -458,7 +458,7 @@ jobs:
           DISTROLESS_ARM64: ${{ steps.promote.outputs.release_arm64 }}
           DISTROLESS_ARM64_IMAGE: ${{ steps.promote.outputs.release_arm64_image }}
           DISTROLESS_TAGS: ${{ steps.meta.outputs.tags }}
-          IMAGE: ghcr.io/semrels/semrel
+          IMAGE: ghcr.io/lshgdut/semrel
         run: |
           set -euo pipefail
           resolve_registry_ref() {
@@ -584,7 +584,7 @@ jobs:
         run: |
           set -euo pipefail
           for digest in "${DISTROLESS_DIGEST}" "${ALPINE_DIGEST}" "${ACTION_DIGEST}"; do
-            cosign sign --yes "ghcr.io/semrels/semrel@${digest}"
+            cosign sign --yes "ghcr.io/lshgdut/semrel@${digest}"
           done
 
       - name: Docker publication summary
@@ -825,7 +825,7 @@ jobs:
               printf '### GitHub release publication failed for %s ❌\n' "${TAG}"
             elif [[ "${DOCKER_RESULT}" == "success" ]]; then
               printf '### Released %s 🚀\n' "${TAG}"
-              printf '%s\n' "**Docker image:** \`ghcr.io/semrels/semrel:${VERSION_SHORT//+/_}\`"
+              printf '%s\n' "**Docker image:** \`ghcr.io/lshgdut/semrel:${VERSION_SHORT//+/_}\`"
               echo "**Variants:** distroless, alpine, GitHub Actions"
             else
               printf '### Released %s 🚀 (Docker publication failed)\n' "${TAG}"
@@ -867,7 +867,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          IMAGE: ghcr.io/semrels/semrel
+          IMAGE: ghcr.io/lshgdut/semrel
         run: |
           set -euo pipefail
           release_tags="${RUNNER_TEMP}/published-release-tags.txt"
@@ -1019,7 +1019,7 @@ jobs:
       - name: Point mutable tags at selected immutable digests
         shell: bash
         env:
-          IMAGE: ghcr.io/semrels/semrel
+          IMAGE: ghcr.io/lshgdut/semrel
         run: |
           set -euo pipefail
           resolve_registry_ref() {

@@ -27,7 +27,7 @@ import (
 )
 
 const (
-	githubReleasesAPI = "https://api.github.com/repos/SemRels/semrel/releases/latest"
+	githubReleasesAPI = "https://api.github.com/repos/lshgdut/semrel/releases/latest"
 	updateTimeout     = 5 * time.Minute
 )
 
